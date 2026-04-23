@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anantha Jothi ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Georgia', serif;
+            color: #590d22;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Animated Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ffccd5, #fff0f3, #ffb3c1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Polaroid Photo Effect */
+        .photo-frame {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: 0.5s;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .photo-placeholder {
+            width: 250px;
+            height: 250px;
+            background: #ffe5ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            background: linear-gradient(to right, #ff4d6d, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .message-box {
+            max-width: 80%;
+            padding: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Floating Items */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 6s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        button {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Hidden Section */
+        #wish-section {
+            display: none;
+            padding: 50px 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <section class="hero">
+        <div class="photo-frame">
+            <div class="photo-placeholder">📸</div>
+        </div>
+        <h1>Happy Birthday,<br>Anantha Jothi</h1>
+        <div class="message-box">
+            "Every year with you is my favorite new adventure."
+        </div>
+        <button onclick="revealLove()">Click to see my heart</button>
+    </section>
+
+    <section id="wish-section">
+        <h2>My Wishes for You</h2>
+        <p>✨ Stay as beautiful as you are.</p>
+        <p>✨ May your year be full of laughter.</p>
+        <p>✨ I'll be by your side through it all.</p>
+    </section>
+
+    <script>
+        function createFloatingItem(symbol) {
+            const el = document.createElement('div');
+            el.className = 'floating-element';
+            el.innerHTML = symbol;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+
+        // Constant soft floating hearts
+        setInterval(() => createFloatingItem('🌸'), 2000);
+        setInterval(() => createFloatingItem('❤️'), 3000);
+
+        function revealLove() {
+            document.getElementById('wish-section').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            
+            // Explosion of hearts
+            for(let i=0; i<30; i++) {
+                setTimeout(() => createFloatingItem('💖'), i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
+  
